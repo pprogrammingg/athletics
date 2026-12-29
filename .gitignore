@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Editors
+.cursor/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local data written by server.py (personal training logs)
+logs.json
+
+# Secrets
+.env

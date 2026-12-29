@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protocols</title>
+  <style>
+    :root {
+      --phi: 1.618;
+      --bg: #f4f1ea;
+      --card: #fff;
+      --ink: #1c1917;
+      --muted: #6b645f;
+      --line: #e7e5e4;
+      --accent: #0f766e;
+      --hover: #f0fdfa;
+      --program: #f3f8f7;
+      --program-line: #cfe3df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.618;
+    }
+    body:has(dialog[open]) { overflow: hidden; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2.618rem 1rem 4.236rem; }
+    h1 { font-size: 1.618rem; line-height: 1.2; margin: 0 0 1.618rem; }
+
+    /* Accordion */
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 0.618rem;
+      overflow: hidden;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border: solid var(--muted);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 0.2s;
+    }
+    details[open] > summary::after { transform: rotate(225deg); }
+    summary .count { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+    .category > ul { list-style: none; margin: 0; padding: 0; }
+    .category > ul > li { border-top: 1px solid var(--line); }
+    .category > ul > li > button {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    summary:hover, .category > ul > li > button:hover { background: var(--hover); }
+
+    /* Programs: nested accordion inside a category, tinted */
+    .programs { padding: 0.618rem 0.618rem 0; border-top: 1px solid var(--line); background: var(--program); }
+    .program {
+      background: var(--card);
+      border: 1px solid var(--program-line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+    }
+    .program > summary { padding: 0.6rem 0.85rem; font-weight: 600; }
+    .program > summary:hover { background: var(--hover); }
+    .program > summary::after { margin-left: auto; flex: none; }
+    .tag {
+      flex: none;
+      padding: 0.05rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--hover);
+      border: 1px solid var(--program-line);
+      border-radius: 999px;
+    }
+    .program-body { padding: 0.25rem 1rem 1rem; border-top: 1px solid var(--program-line); }
+    .program-body h3 { margin: 0.85rem 0 0.4rem; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .program-body p { margin: 0 0 0.5rem; }
+    .program-body a { color: var(--accent); }
+    .program-body .sources { margin: 0; padding-left: 1.2rem; }
+
+    /* Steps: vertical timeline with numbered badges */
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .steps li { position: relative; display: flex; gap: 0.75rem; padding-bottom: 0.75rem; }
+    .steps li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: calc(1.1rem - 1px);
+      top: 2.2rem;
+      bottom: 0;
+      width: 2px;
+      background: var(--program-line);
+    }
+    .steps .num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .steps li.sub .num { color: var(--accent); background: var(--hover); border: 2px solid var(--accent); }
+    .steps .text { padding-top: 0.35rem; }
+    .steps .kicker { display: block; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Dialog: golden rectangle, wide on desktop and tall on phones */
+    dialog {
+      width: min(90vw, 44rem, 85vh * var(--phi));
+      aspect-ratio: 1.618 / 1;
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+    }
+    @media (orientation: portrait) and (max-width: 700px) {
+      dialog { width: min(90vw, 85vh / var(--phi)); aspect-ratio: 1 / 1.618; }
+    }
+    dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+    dialog[open], dialog[open]::backdrop { animation: fade 0.2s ease-out; }
+    @keyframes fade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::backdrop { animation: none !important; transition: none !important; }
+    }
+    .sheet { height: 100%; display: flex; flex-direction: column; }
+    .sheet header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1rem 1rem 1.618rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .sheet h2 { flex: 1; margin: 0; font-size: 1.35rem; line-height: 1.3; overflow-wrap: anywhere; }
+    #close {
+      width: 2.25rem;
+      height: 2.25rem;
+      flex: none;
+      margin-top: -0.2rem;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    #close:hover { background: var(--line); }
+    #body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #c4beb8 transparent;
+      padding: 1.25rem 1.618rem 1.618rem;
+    }
+    #body p { margin: 0 0 1rem; }
+    #body h3 { margin: 1.25rem 0 0.3rem; font-size: 0.9rem; color: var(--muted); }
+    #body ul { margin: 0; padding-left: 1.2rem; }
+    #body a { color: var(--accent); }
+    .empty { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Protocols</h1>
+    <div id="categories"></div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="title">
+    <div class="sheet">
+      <header>
+        <h2 id="title"></h2>
+        <button type="button" id="close" aria-label="Close">×</button>
+      </header>
+      <div id="body" tabindex="0"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const $categories = document.getElementById("categories");
+    const $dialog = document.getElementById("dialog");
+    const $title = document.getElementById("title");
+    const $body = document.getElementById("body");
+
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    // "mobility/flow" -> "Mobility / flow", "soccer_speed" -> "Soccer speed"
+    function label(key) {
+      const s = key.replace(/_/g, " ").replace(/\//g, " / ");
+      return s[0].toUpperCase() + s.slice(1);
+    }
+
+    function sourceLink(url) {
+      let u;
+      try { u = new URL(url); } catch { return el("span", url); }
+      if (!/^https?:$/.test(u.protocol)) return el("span", url);
+      const host = u.hostname.replace(/^www\./, "");
+      const secs = parseInt(u.searchParams.get("t"), 10);
+      const isYouTube = host === "youtube.com" || host === "youtu.be";
+      let text = isYouTube ? "Watch on YouTube" : host + (u.pathname === "/" ? "" : u.pathname);
+      if (isYouTube && secs) {
+        text += ` at ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      }
+      const a = el("a", text);
+      a.href = u.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+
+    function addList(heading, items) {
+      $body.append(el("h3", heading));
+      const ul = el("ul");
+      for (const item of items) {
+        const li = el("li");
+        li.append(item);
+        ul.append(li);
+      }
+      $body.append(ul);
+    }
+
+    // "1a. Running mechanic: lean forward" -> { num: "1a", kicker: "Running mechanic", text: "lean forward" }
+    function parseStep(step, i) {
+      const m = step.trim().match(/^(\d+[a-z]?)[.)]\s*(.*)$/i);
+      const num = m ? m[1] : String(i + 1);
+      let text = m ? m[2] : step.trim();
+      let kicker = "";
+      const k = text.match(/^([^:]{2,40}):\s+(.+)$/);
+      if (k) [kicker, text] = [k[1], k[2]];
+      return { num, kicker, text };
+    }
+
+    function renderProgram(p) {
+      const details = el("details", null, "program");
+      const summary = el("summary");
+      summary.append(el("span", "Program", "tag"), el("span", p.name.replace(/^\s*program:\s*/i, "").trim()));
+      const body = el("div", null, "program-body");
+      if (p.description) body.append(el("p", p.description));
+      if (p.steps?.length) {
+        body.append(el("h3", "Steps"));
+        const ol = el("ol", null, "steps");
+        p.steps.forEach((s, i) => {
+          const { num, kicker, text } = parseStep(s, i);
+          const li = el("li", null, /[a-z]$/i.test(num) ? "sub" : "");
+          const t = el("div", null, "text");
+          if (kicker) t.append(el("span", kicker, "kicker"));
+          t.append(text);
+          li.append(el("span", num, "num"), t);
+          ol.append(li);
+        });
+        body.append(ol);
+      }
+      body.append(el("h3", "Sources"));
+      if (p.sources?.length) {
+        const ul = el("ul", null, "sources");
+        for (const s of p.sources) { const li = el("li"); li.append(sourceLink(s)); ul.append(li); }
+        body.append(ul);
+      } else body.append(el("p", "No links yet.", "empty"));
+      details.append(summary, body);
+      return details;
+    }
+
+    function openExercise(x) {
+      $title.textContent = x.name;
+      $body.replaceChildren(el("p", x.description));
+      if (x.steps?.length) addList("Steps", x.steps);
+      for (const [key, heading] of [["sets_reps", "Sets and reps"], ["stats", "Stats"], ["target", "Target"]]) {
+        if (x[key]) $body.append(el("h3", heading), el("p", x[key]));
+      }
+      if (x.sources?.length) addList("Sources", x.sources.map(sourceLink));
+      else $body.append(el("h3", "Sources"), el("p", "No links yet.", "empty"));
+      $dialog.showModal();
+      $body.scrollTop = 0;
+    }
+
+    document.getElementById("close").addEventListener("click", () => $dialog.close());
+    // The sheet fills the dialog, so a click on the dialog itself is on the backdrop
+    $dialog.addEventListener("click", (e) => { if (e.target === $dialog) $dialog.close(); });
+
+    async function load() {
+      const res = await fetch("protocols.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`protocols.json: ${res.status}`);
+      for (const { category, programs = [], exercises = [] } of await res.json()) {
+        const details = el("details", null, "category");
+        const summary = el("summary", label(category));
+        summary.append(el("span", programs.length + exercises.length, "count"));
+        details.append(summary);
+        if (programs.length) {
+          const wrap = el("div", null, "programs");
+          for (const p of programs) {
+            wrap.append(renderProgram(p));
+          }
+          details.append(wrap);
+        }
+        const ul = el("ul");
+        for (const x of exercises) {
+          const li = el("li");
+          const button = el("button", x.name);
+          button.type = "button";
+          button.addEventListener("click", () => openExercise(x));
+          li.append(button);
+          ul.append(li);
+        }
+        details.append(ul);
+        $categories.append(details);
+      }
+    }
+
+    load().catch((err) => {
+      console.error(err);
+      $categories.replaceChildren(
+        el("p", "Could not load protocols.json. Run python3 server.py in this folder, then open http://127.0.0.1:8000.", "empty")
+      );
+    });
+  </script>
+</body>
+</html>
