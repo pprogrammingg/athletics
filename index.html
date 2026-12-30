@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" />
   <title>Protocols</title>
   <style>
     :root {
@@ -18,7 +19,9 @@
       --program-line: #cfe3df;
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
+      -webkit-tap-highlight-color: transparent;
       margin: 0;
       font-family: ui-sans-serif, system-ui, sans-serif;
       background: var(--bg);
@@ -27,7 +30,11 @@
     }
     body:has(dialog[open]) { overflow: hidden; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-    main { max-width: 44rem; margin: 0 auto; padding: 2.618rem 1rem 4.236rem; }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2.618rem max(1rem, env(safe-area-inset-right)) calc(4.236rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    }
     h1 { font-size: 1.618rem; line-height: 1.2; margin: 0 0 1.618rem; }
 
     /* Accordion */
@@ -44,8 +51,10 @@
       gap: 0.75rem;
       padding: 0.85rem 1rem;
       font-weight: 600;
+      min-height: 3rem;
       cursor: pointer;
       list-style: none;
+      touch-action: manipulation;
     }
     summary::-webkit-details-marker { display: none; }
     summary::after {
@@ -58,12 +67,33 @@
       transition: transform 0.2s;
     }
     details[open] > summary::after { transform: rotate(225deg); }
+    /* Category icon: gradient tile with a white icon masked from assets/icons */
+    .cat-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-left: -0.25rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--from), var(--to));
+      box-shadow: 0 6px 14px -6px var(--to), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    }
+    .cat-icon > span {
+      width: 1.5rem;
+      height: 1.5rem;
+      background: #fff;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+    }
     summary .count { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
     .category > ul { list-style: none; margin: 0; padding: 0; }
     .category > ul > li { border-top: 1px solid var(--line); }
     .category > ul > li > button {
       width: 100%;
+      min-height: 2.75rem;
       padding: 0.6rem 1rem;
+      touch-action: manipulation;
       font: inherit;
       color: inherit;
       text-align: left;
@@ -71,7 +101,56 @@
       border: 0;
       cursor: pointer;
     }
-    summary:hover, .category > ul > li > button:hover { background: var(--hover); }
+    @media (hover: hover) {
+      summary:hover, .category > ul > li > button:hover { background: var(--hover); }
+    }
+    summary:active, .category > ul > li > button:active { background: var(--hover); }
+
+    /* Search */
+    .search { margin: 0 0 1rem; }
+    .search input {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.6rem 0.9rem 0.6rem 2.5rem;
+      font: inherit;
+      font-size: max(16px, 1rem); /* 16px+ stops iOS zooming on focus */
+      color: inherit;
+      background: var(--card) no-repeat 0.85rem center / 1.1rem
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b645f' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M21 21l-6-6'/%3E%3C/svg%3E");
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 2rem;
+      padding: 0.2rem 0.75rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--program-line);
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .chip::before { content: "#"; opacity: 0.55; }
+    .chip .n { font-weight: 400; color: var(--muted); }
+    .chip[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .chip[aria-pressed="true"] .n { color: rgb(255 255 255 / 0.75); }
+    @media (hover: hover) { .chip:hover { border-color: var(--accent); } }
+    .results-head { display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 0.6rem; color: var(--muted); font-size: 0.9rem; }
+    .results-head button { margin-left: auto; padding: 0.25rem 0; font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; }
+    .results .program { margin-bottom: 0.618rem; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.6rem 0 0.25rem; }
+    .meta .cat { font-size: 0.8rem; color: var(--muted); margin-right: 0.25rem; }
+    .meta .chip { min-height: 1.75rem; padding: 0.1rem 0.6rem; font-size: 0.78rem; }
 
     /* Programs: nested accordion inside a category, tinted */
     .programs { padding: 0.618rem 0.618rem 0; border-top: 1px solid var(--line); background: var(--program); }
@@ -82,8 +161,8 @@
       border-radius: 8px;
     }
     .program > summary { padding: 0.6rem 0.85rem; font-weight: 600; }
-    .program > summary:hover { background: var(--hover); }
     .program > summary::after { margin-left: auto; flex: none; }
+    .program > summary .title { min-width: 0; overflow-wrap: anywhere; }
     .tag {
       flex: none;
       padding: 0.05rem 0.5rem;
@@ -99,7 +178,8 @@
     .program-body { padding: 0.25rem 1rem 1rem; border-top: 1px solid var(--program-line); }
     .program-body h3 { margin: 0.85rem 0 0.4rem; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .program-body p { margin: 0 0 0.5rem; }
-    .program-body a { color: var(--accent); }
+    .program-body a { color: var(--accent); overflow-wrap: anywhere; }
+    .program-body .sources li { padding: 0.2rem 0; }
     .program-body .sources { margin: 0; padding-left: 1.2rem; }
 
     /* Steps: vertical timeline with numbered badges */
@@ -128,6 +208,20 @@
     }
     .steps li.sub .num { color: var(--accent); background: var(--hover); border: 2px solid var(--accent); }
     .steps .text { padding-top: 0.35rem; }
+    .steps .time {
+      display: inline-block;
+      margin-left: 0.25rem;
+      padding: 0 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--hover);
+      border: 1px solid var(--program-line);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .steps .kicker { display: block; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
 
     /* Dialog: golden rectangle, wide on desktop and tall on phones */
@@ -143,9 +237,6 @@
       color: var(--ink);
       overflow: hidden;
       box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
-    }
-    @media (orientation: portrait) and (max-width: 700px) {
-      dialog { width: min(90vw, 85vh / var(--phi)); aspect-ratio: 1 / 1.618; }
     }
     dialog::backdrop { background: rgb(0 0 0 / 0.6); }
     dialog[open], dialog[open]::backdrop { animation: fade 0.2s ease-out; }
@@ -163,10 +254,11 @@
     }
     .sheet h2 { flex: 1; margin: 0; font-size: 1.35rem; line-height: 1.3; overflow-wrap: anywhere; }
     #close {
-      width: 2.25rem;
-      height: 2.25rem;
+      width: 2.75rem;
+      height: 2.75rem;
       flex: none;
-      margin-top: -0.2rem;
+      margin-top: -0.45rem;
+      margin-right: -0.25rem;
       font-size: 1.4rem;
       line-height: 1;
       color: var(--muted);
@@ -175,7 +267,7 @@
       border-radius: 50%;
       cursor: pointer;
     }
-    #close:hover { background: var(--line); }
+    #close:hover, #close:active { background: var(--line); }
     #body {
       flex: 1;
       min-height: 0;
@@ -188,13 +280,52 @@
     #body p { margin: 0 0 1rem; }
     #body h3 { margin: 1.25rem 0 0.3rem; font-size: 0.9rem; color: var(--muted); }
     #body ul { margin: 0; padding-left: 1.2rem; }
-    #body a { color: var(--accent); }
+    #body a { color: var(--accent); overflow-wrap: anywhere; }
+    #body li { padding: 0.2rem 0; }
     .empty { color: var(--muted); }
+
+    /* Phones: full-width bottom sheet instead of a centered card */
+    @media (max-width: 600px) {
+      dialog {
+        width: 100%;
+        height: auto;
+        max-height: 88vh;
+        max-height: 88dvh;
+        aspect-ratio: auto;
+        inset: auto 0 0 0;
+        margin: 0;
+        border-radius: 16px 16px 0 0;
+      }
+      dialog[open] { animation: rise 0.25s ease-out; }
+      .sheet { height: auto; max-height: inherit; }
+      .sheet header { padding: 1rem 0.75rem 0.85rem 1.25rem; }
+      .sheet h2 { font-size: 1.2rem; }
+      #body { padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+    }
+    @keyframes rise { from { transform: translateY(100%); } }
+
+    @media (max-width: 480px) {
+      main { padding-top: 1.618rem; }
+      h1 { margin-bottom: 1rem; }
+      .programs { padding: 0.5rem 0.5rem 0; }
+      .program > summary { gap: 0.6rem; padding: 0.65rem 0.75rem; }
+      .program > summary .title { flex: 1; line-height: 1.35; }
+      .program-body { padding: 0.25rem 0.75rem 0.85rem; }
+      .steps li { gap: 0.6rem; }
+      .steps .num { width: 1.9rem; height: 1.9rem; font-size: 0.72rem; }
+      .steps li:not(:last-child)::before { left: calc(0.95rem - 1px); top: 1.9rem; }
+      .steps .text { padding-top: 0.2rem; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>Protocols</h1>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search programs or tags" aria-label="Search programs" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      <div class="chips" id="tags" aria-label="Filter by tag"></div>
+    </div>
+    <div id="results" class="results" hidden aria-live="polite"></div>
     <div id="categories"></div>
   </main>
 
@@ -210,6 +341,9 @@
 
   <script>
     const $categories = document.getElementById("categories");
+    const $q = document.getElementById("q");
+    const $tags = document.getElementById("tags");
+    const $results = document.getElementById("results");
     const $dialog = document.getElementById("dialog");
     const $title = document.getElementById("title");
     const $body = document.getElementById("body");
@@ -219,6 +353,31 @@
       if (text != null) node.textContent = text;
       if (className) node.className = className;
       return node;
+    }
+
+    // Icons are Tabler Icons (MIT) in assets/icons; gradients run top-left to bottom-right
+    const CATEGORY_STYLE = {
+      "mobility/flow":        { icon: "stretching",         from: "#0d9488", to: "#84cc16" },
+      soccer_technique:       { icon: "ball-football",      from: "#059669", to: "#0ea5e9" },
+      soccer_speed:           { icon: "cleat-run",          from: "#4f46e5", to: "#f97316" },
+      soccer_stamina:         { icon: "lungs",              from: "#e11d48", to: "#f59e0b" },
+      calisthenics:           { icon: "gymnastics",         from: "#7c3aed", to: "#ec4899" },
+      tendon_strength:        { icon: "bone",               from: "#0369a1", to: "#22d3ee" },
+      legs_posterior_chain:   { icon: "stairs-up",          from: "#c2410c", to: "#facc15" },
+    };
+    const DEFAULT_STYLE = { icon: "activity-heartbeat", from: "#475569", to: "#94a3b8" };
+
+    function categoryIcon(category) {
+      const { icon, from, to } = CATEGORY_STYLE[category] ?? DEFAULT_STYLE;
+      const tile = el("span", null, "cat-icon");
+      tile.setAttribute("aria-hidden", "true");
+      tile.style.setProperty("--from", from);
+      tile.style.setProperty("--to", to);
+      const glyph = el("span");
+      // Set on the element itself so the relative URL resolves against the page (works on GitHub Pages subpaths)
+      glyph.style.setProperty("--icon", `url("assets/icons/${icon}.svg")`);
+      tile.append(glyph);
+      return tile;
     }
 
     // "mobility/flow" -> "Mobility / flow", "soccer_speed" -> "Soccer speed"
@@ -245,6 +404,18 @@
       return a;
     }
 
+    // Compact link for a drill step: "▶ 0:25" for a timestamped YouTube link, else the normal source link
+    function timeLink(url) {
+      const a = sourceLink(url);
+      const m = a.textContent.match(/ at (\d+:\d\d)$/);
+      if (a.tagName === "A") {
+        a.className = "time";
+        a.setAttribute("aria-label", a.textContent);
+        a.textContent = m ? `▶ ${m[1]}` : "▶ Watch";
+      }
+      return a;
+    }
+
     function addList(heading, items) {
       $body.append(el("h3", heading));
       const ul = el("ul");
@@ -262,26 +433,39 @@
       const num = m ? m[1] : String(i + 1);
       let text = m ? m[2] : step.trim();
       let kicker = "";
-      const k = text.match(/^([^:]{2,40}):\s+(.+)$/);
+      const k = text.match(/^([^:]{2,50}):\s+(.+)$/);
       if (k) [kicker, text] = [k[1], k[2]];
       return { num, kicker, text };
     }
 
-    function renderProgram(p) {
+    function programTitle(p) {
+      return p.name.replace(/^\s*program:\s*/i, "").trim();
+    }
+
+    function renderProgram(p, { category, open = false } = {}) {
       const details = el("details", null, "program");
+      details.open = open;
       const summary = el("summary");
-      summary.append(el("span", "Program", "tag"), el("span", p.name.replace(/^\s*program:\s*/i, "").trim()));
+      summary.append(el("span", "Program", "tag"), el("span", programTitle(p), "title"));
       const body = el("div", null, "program-body");
+      if (category || p.tags?.length) {
+        const meta = el("div", null, "meta");
+        if (category) meta.append(el("span", label(category), "cat"));
+        for (const t of p.tags ?? []) meta.append(tagChip(t));
+        body.append(meta);
+      }
       if (p.description) body.append(el("p", p.description));
       if (p.steps?.length) {
         body.append(el("h3", "Steps"));
         const ol = el("ol", null, "steps");
         p.steps.forEach((s, i) => {
-          const { num, kicker, text } = parseStep(s, i);
+          // A step is either text ("Week 1: ...") or { "name": "...", "source": "url" } for a drill with its own video
+          const { num, kicker, text } = typeof s === "string" ? parseStep(s, i) : { num: String(i + 1), kicker: "", text: s.name };
           const li = el("li", null, /[a-z]$/i.test(num) ? "sub" : "");
           const t = el("div", null, "text");
           if (kicker) t.append(el("span", kicker, "kicker"));
           t.append(text);
+          if (typeof s === "object" && s.source) t.append(" ", timeLink(s.source));
           li.append(el("span", num, "num"), t);
           ol.append(li);
         });
@@ -314,12 +498,109 @@
     // The sheet fills the dialog, so a click on the dialog itself is on the backdrop
     $dialog.addEventListener("click", (e) => { if (e.target === $dialog) $dialog.close(); });
 
+    // ---- Search: a prefix trie over words in program names, tags and categories.
+    // Each node keeps the set of program ids whose words pass through it, so a lookup
+    // for "pl" or "plyo" is one walk down the trie.
+    class Trie {
+      constructor() { this.root = { kids: new Map(), ids: new Set() }; }
+      insert(word, id) {
+        let node = this.root;
+        for (const ch of word) {
+          if (!node.kids.has(ch)) node.kids.set(ch, { kids: new Map(), ids: new Set() });
+          node = node.kids.get(ch);
+          node.ids.add(id);
+        }
+      }
+      find(prefix) {
+        let node = this.root;
+        for (const ch of prefix) {
+          node = node.kids.get(ch);
+          if (!node) return new Set();
+        }
+        return node.ids;
+      }
+    }
+
+    const words = (text) => text.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]+/g) ?? [];
+    const allPrograms = []; // { p, category }
+    const trie = new Trie();
+    const selectedTags = new Set();
+
+    function tagChip(tag, count) {
+      const b = el("button", tag.replace(/_/g, " "), "chip");
+      b.type = "button";
+      b.dataset.tag = tag;
+      b.setAttribute("aria-pressed", selectedTags.has(tag));
+      if (count != null) b.append(el("span", count, "n"));
+      b.addEventListener("click", () => {
+        selectedTags.has(tag) ? selectedTags.delete(tag) : selectedTags.add(tag);
+        update();
+        if (!b.closest(".search")) $q.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      return b;
+    }
+
+    function indexPrograms() {
+      allPrograms.forEach(({ p, category }, id) => {
+        const stepNames = (p.steps ?? []).filter((s) => typeof s === "object").map((s) => s.name ?? "");
+        for (const w of [...words(programTitle(p)), ...words(label(category)), ...(p.tags ?? []).flatMap(words), ...stepNames.flatMap(words)]) {
+          trie.insert(w, id);
+        }
+      });
+    }
+
+    function renderTagBar() {
+      const counts = new Map();
+      for (const { p } of allPrograms) for (const t of p.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
+      $tags.replaceChildren(...[...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([t, n]) => tagChip(t, n)));
+    }
+
+    function update() {
+      for (const chip of document.querySelectorAll(".chip[data-tag]")) {
+        chip.setAttribute("aria-pressed", selectedTags.has(chip.dataset.tag));
+      }
+      const terms = words($q.value);
+      if (!terms.length && !selectedTags.size) {
+        $results.hidden = true;
+        $categories.hidden = false;
+        return;
+      }
+      // Every typed term must prefix-match some word (AND); every selected tag must be on the program
+      let ids = allPrograms.map((_, i) => i);
+      for (const term of terms) {
+        const hits = trie.find(term);
+        ids = ids.filter((i) => hits.has(i));
+      }
+      ids = ids.filter((i) => [...selectedTags].every((t) => allPrograms[i].p.tags?.includes(t)));
+
+      const head = el("div", null, "results-head");
+      head.append(el("span", ids.length === 1 ? "1 program" : `${ids.length} programs`));
+      const clear = el("button", "Clear");
+      clear.type = "button";
+      clear.addEventListener("click", () => { $q.value = ""; selectedTags.clear(); update(); $q.focus(); });
+      head.append(clear);
+      const list = ids.length
+        ? ids.map((i) => renderProgram(allPrograms[i].p, { category: allPrograms[i].category, open: ids.length === 1 }))
+        : [el("p", "No programs match.", "empty")];
+      $results.replaceChildren(head, ...list);
+      $results.hidden = false;
+      $categories.hidden = true;
+    }
+
+    $q.addEventListener("input", update);
+    $q.addEventListener("keydown", (e) => { if (e.key === "Escape") { $q.value = ""; update(); } });
+
     async function load() {
       const res = await fetch("protocols.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`protocols.json: ${res.status}`);
-      for (const { category, programs = [], exercises = [] } of await res.json()) {
+      const data = await res.json();
+      for (const { category, programs = [] } of data) for (const p of programs) allPrograms.push({ p, category });
+      indexPrograms();
+      renderTagBar();
+      for (const { category, programs = [], exercises = [] } of data) {
         const details = el("details", null, "category");
         const summary = el("summary", label(category));
+        summary.prepend(categoryIcon(category));
         summary.append(el("span", programs.length + exercises.length, "count"));
         details.append(summary);
         if (programs.length) {

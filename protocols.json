@@ -292,6 +292,10 @@
     "programs": [
       {
         "name": "Efford Elite: 30 Day Increase Speed Training ",
+        "tags": [
+          "speed",
+          "soccer"
+        ],
         "steps": [
           "Week 1: Sprint Mechanic: 2 x 30 sec knee drive to opposite elbow, drive through glutes ",
           "Week 1: Sprint Mechanic: max effort proper elbow knee drive 20x high knees and rest",
@@ -309,6 +313,10 @@
       },
       {
         "name": "Soccer and Speed Lab: First 5 Steps Acceleration (30 Days)",
+        "tags": [
+          "speed",
+          "soccer"
+        ],
         "description": "Over 90% of match sprints are under 15 yd and last less than 2.5 s, so races to the ball are won in the first 5 steps, not at top speed. Learn the technique, then run the 15-minute session twice a week for 4 weeks. Speed is nervous system training, not conditioning: run it on fresh legs after a dynamic warm-up or on its own speed day, never at the end of practice.",
         "steps": [
           "Technique: Push back, not down: aim force horizontally backward into the turf. Stomping straight down makes you bounce up instead of launching forward",
@@ -329,6 +337,105 @@
           "https://www.youtube.com/watch?v=xLGr1uh2KWg&t=127s",
           "https://www.youtube.com/watch?v=xLGr1uh2KWg&t=386s",
           "https://www.youtube.com/watch?v=xLGr1uh2KWg&t=466s"
+        ]
+      },
+      {
+        "name": "Triformance Sports Training: Football Plyometric Workout",
+        "tags": [
+          "plyometrics",
+          "soccer"
+        ],
+        "description": "Total: about 45–60 minutes, including warm-up and rest. Do the plyometrics before the strength work.",
+        "steps": [
+          "Dynamic warm-up (50–80% effort): lateral push steps, lateral crossover steps, diagonal rhythmic shuffles, lateral shuffles, skips",
+          "Banded lateral lunge deceleration: 1–2 sets x 4–6 reps. Hold each landing 1–2 s",
+          "Single-leg line hops: 2 sets x 20–30 s",
+          "Pogo → reactive rotational bound: 2 sets x 5 reps per leg",
+          "Sprint → reactive 45° cut → sprint: 6–10 reps. Sprint 5–10 m, cut, sprint another 5–10 m. Rest 1 min between reps. Can use random decision making at cone for awareness",
+          "Single-leg broad jump → rotational broad jump: 4 sets x 2 reps",
+          "Contrast training: banded lateral bounds, 3 reps per leg → remove the band, rest 1 min → diagonal V bounds, 6 reps. Repeat for 2–4 sets",
+          "Strength work (after plyometrics): lunges, split squats, step-ups. Emphasize single-leg variations"
+        ],
+        "sources": [
+          "https://www.youtube.com/watch?v=MNUxK3mbL0c"
+        ]
+      },
+      {
+        "name": "King Sports: 16 Best Cone Drills For Speed And Agility",
+        "tags": [
+          "speed",
+          "agility",
+          "change_direction",
+          "cones"
+        ],
+        "steps": [
+          {
+            "name": "4 Cone Square",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=25s"
+          },
+          {
+            "name": "X Drill",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=45s"
+          },
+          {
+            "name": "Triangle Drill",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=75s"
+          },
+          {
+            "name": "L Drill",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=82s"
+          },
+          {
+            "name": "I of Pain",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=118s"
+          },
+          {
+            "name": "Pro Agility",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=141s"
+          },
+          {
+            "name": "Staggered Shuttle",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=167s"
+          },
+          {
+            "name": "123 Back",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=193s"
+          },
+          {
+            "name": "Circle Drill V1",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=218s"
+          },
+          {
+            "name": "Circle Drill V2",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=238s"
+          },
+          {
+            "name": "Circle Drill V3",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=257s"
+          },
+          {
+            "name": "Cone Alley V1",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=273s"
+          },
+          {
+            "name": "Cone Alley V2",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=294s"
+          },
+          {
+            "name": "Cone Alley V3",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=318s"
+          },
+          {
+            "name": "Run Shuffle Run",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=338s"
+          },
+          {
+            "name": "Run Shuffle Shuffle Run",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=360s"
+          }
+        ],
+        "sources": [
+          "https://www.youtube.com/watch?v=MCvNd4hBK4A"
         ]
       }
     ],
