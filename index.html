@@ -222,6 +222,30 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .steps li.group {
+      display: block;
+      padding: 0.35rem 0 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .steps li.group::before { display: none; }
+    .steps .drill { padding-top: 0.3rem; font-weight: 600; }
+    .steps .details {
+      margin: 0.3rem 0 0.15rem;
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #44403c;
+    }
+    .steps .details li { display: list-item; padding: 0.08rem 0; }
+    .steps .details li::before { display: none; }
+    .steps .details li::marker { color: var(--accent); }
+    .steps .details .details { margin: 0.15rem 0; font-size: 1em; }
+    .steps .details strong { font-weight: 600; color: var(--ink); }
     .steps .kicker { display: block; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
 
     /* Dialog: golden rectangle, wide on desktop and tall on phones */
@@ -404,6 +428,23 @@
       return a;
     }
 
+    // Drill bullets; "Setup: ..." style lead-ins are bolded, nested arrays become sub-lists
+    function detailList(items) {
+      const ul = el("ul", null, "details");
+      for (const item of items) {
+        if (Array.isArray(item)) {
+          (ul.lastElementChild ?? ul.appendChild(el("li"))).append(detailList(item));
+          continue;
+        }
+        const li = el("li");
+        const m = item.match(/^([^:]{1,16}):\s+(.+)$/);
+        if (m) li.append(el("strong", m[1] + ":"), " " + m[2]);
+        else li.append(item);
+        ul.append(li);
+      }
+      return ul;
+    }
+
     // Compact link for a drill step: "▶ 0:25" for a timestamped YouTube link, else the normal source link
     function timeLink(url) {
       const a = sourceLink(url);
@@ -458,14 +499,24 @@
       if (p.steps?.length) {
         body.append(el("h3", "Steps"));
         const ol = el("ol", null, "steps");
+        let group = null;
         p.steps.forEach((s, i) => {
-          // A step is either text ("Week 1: ...") or { "name": "...", "source": "url" } for a drill with its own video
+          // A step is either text ("Week 1: ...") or a drill object:
+          // { "name", "source"?: url, "group"?: section heading, "details"?: [text | [nested text]] }
+          if (typeof s === "object" && s.group && s.group !== group) {
+            group = s.group;
+            ol.append(el("li", group, "group"));
+          }
           const { num, kicker, text } = typeof s === "string" ? parseStep(s, i) : { num: String(i + 1), kicker: "", text: s.name };
           const li = el("li", null, /[a-z]$/i.test(num) ? "sub" : "");
           const t = el("div", null, "text");
           if (kicker) t.append(el("span", kicker, "kicker"));
           t.append(text);
           if (typeof s === "object" && s.source) t.append(" ", timeLink(s.source));
+          if (typeof s === "object" && s.details?.length) {
+            t.classList.add("drill");
+            t.append(detailList(s.details));
+          }
           li.append(el("span", num, "num"), t);
           ol.append(li);
         });

@@ -348,7 +348,7 @@
         "description": "Total: about 45–60 minutes, including warm-up and rest. Do the plyometrics before the strength work.",
         "steps": [
           "Dynamic warm-up (50–80% effort): lateral push steps, lateral crossover steps, diagonal rhythmic shuffles, lateral shuffles, skips",
-          "Banded lateral lunge deceleration: 1–2 sets x 4–6 reps. Hold each landing 1–2 s",
+          "Banded lateral lunge deceleration (ecenteric for decelearation - outside leg standing): 1–2 sets x 4–6 reps. Hold each landing 1–2 s",
           "Single-leg line hops: 2 sets x 20–30 s",
           "Pogo → reactive rotational bound: 2 sets x 5 reps per leg",
           "Sprint → reactive 45° cut → sprint: 6–10 reps. Sprint 5–10 m, cut, sprint another 5–10 m. Rest 1 min between reps. Can use random decision making at cone for awareness",
@@ -368,70 +368,194 @@
           "change_direction",
           "cones"
         ],
+        "description": "General training rule: perform equal work on both sides to develop balanced acceleration, deceleration, lateral movement and change-of-direction ability.",
         "steps": [
           {
             "name": "4 Cone Square",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=25s"
+            "group": "Square & line drills",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=25s",
+            "details": [
+              "Setup: 4 cones in a 5 × 5-yard square.",
+              "Sprint forward → shuffle around cone → backpedal → shuffle through.",
+              "Repeat in both directions.",
+              "Variation: Turn and sprint off the final cone."
+            ]
           },
           {
             "name": "X Drill",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=45s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=45s",
+            "details": [
+              "Setup: 4 cones in a 5 × 5-yard square.",
+              "Sprint diagonally to the far cone.",
+              "Shuffle to the next cone.",
+              "Crossover to the opposite far cone.",
+              "Turn and sprint through the middle.",
+              "Repeat in the opposite direction."
+            ]
           },
           {
             "name": "Triangle Drill",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=75s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=75s",
+            "details": [
+              "Sprint diagonally to the far cone.",
+              "Backpedal around the next cone.",
+              "Shuffle to the finish.",
+              "Repeat on the opposite side."
+            ]
           },
           {
             "name": "L Drill",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=82s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=82s",
+            "details": [
+              "Setup: Same 5 × 5-yard cone arrangement.",
+              "Start in a three-point stance and explode forward.",
+              "Touch each cone with the same hand.",
+              "Cover each 5-yard section in three steps.",
+              "Cut off the inside foot when turning corners.",
+              "Repeat both directions."
+            ]
           },
           {
             "name": "I of Pain",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=118s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=118s",
+            "details": [
+              "Setup: 5 cones in a straight line.",
+              "First cone: 3 yards from the start.",
+              "Remaining cones: 2 yards apart.",
+              "Backpedal to the first cone.",
+              "Make a sharp forward cut, pushing off the same foot.",
+              "Repeat through all cones.",
+              "Repeat using the opposite leg."
+            ]
           },
           {
-            "name": "Pro Agility",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=141s"
+            "name": "Pro Agility (5-10-5)",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=141s",
+            "details": [
+              "Setup: 3 cones, each 5 yards apart.",
+              "Start at the middle cone (three-point stance).",
+              "Sprint 5 yards to one side and touch the cone.",
+              "Sprint 10 yards to the opposite cone and touch.",
+              "Sprint 5 yards back through the middle.",
+              "Repeat in the opposite direction."
+            ]
           },
           {
             "name": "Staggered Shuttle",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=167s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=167s",
+            "details": [
+              "Setup: 3 cones: one 3 yards from the middle and the other 5 yards away.",
+              "Start at the middle cone.",
+              "Sprint to the closer cone and touch.",
+              "Quickly turn and sprint to the far cone.",
+              "Touch and sprint back through the middle.",
+              "Repeat in both directions."
+            ]
           },
           {
             "name": "123 Back",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=193s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=193s",
+            "details": [
+              "Reaction-based agility drill.",
+              "Coach/partner calls out \"1\", \"2\", \"3\", or \"Back\".",
+              "React immediately:",
+              [
+                "1, 2, 3: Sprint to the corresponding cone.",
+                "Back: Backpedal to the designated starting point."
+              ],
+              "Focus on reaction speed and explosive movement."
+            ]
           },
           {
             "name": "Circle Drill V1",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=218s"
+            "group": "Circular agility drills",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=218s",
+            "details": [
+              "Setup: 8–10 cones arranged in a circle (10-yard diameter).",
+              "Start at a designated cone.",
+              "Sprint around the entire circle and finish at the starting point.",
+              "Repeat in both directions."
+            ]
           },
           {
             "name": "Circle Drill V2",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=238s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=238s",
+            "details": [
+              "Same circular setup.",
+              "Sprint halfway around the circle.",
+              "Make a sharp cut and sprint through the middle to the starting cone.",
+              "Repeat in both directions."
+            ]
           },
           {
             "name": "Circle Drill V3",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=257s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=257s",
+            "details": [
+              "Same circular setup, with an additional cone 15 yards beyond the halfway point.",
+              "Sprint halfway around the circle.",
+              "Cut and accelerate toward the additional cone.",
+              "Repeat in both directions."
+            ]
           },
           {
             "name": "Cone Alley V1",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=273s"
+            "group": "Cone alley drills",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=273s",
+            "details": [
+              "Setup: 2 rows of cones (4 on one side, 3 on the other).",
+              "Cones are 4 yards apart.",
+              "Sprint to the next cone.",
+              "Backpedal around the following cone.",
+              "Repeat the pattern down the alley."
+            ]
           },
           {
             "name": "Cone Alley V2",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=294s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=294s",
+            "details": [
+              "Same setup as V1.",
+              "Sprint to the next cone.",
+              "Turn hips and shoulders into a crossover run around the next cone.",
+              "Continue down the alley.",
+              "Repeat in both directions."
+            ]
           },
           {
             "name": "Cone Alley V3",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=318s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=318s",
+            "details": [
+              "Similar cone alley setup, with additional space for a shuffle zone.",
+              "Sprint forward → shuffle sideways → crossover around the back cone.",
+              "Repeat until the end.",
+              "Repeat in both directions."
+            ]
           },
           {
             "name": "Run Shuffle Run",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=338s"
+            "group": "Sprint & shuffle combinations",
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=338s",
+            "details": [
+              "Setup: 4 cones in a line.",
+              "Middle cones: 4 yards apart.",
+              "Outside cones: 5 yards apart.",
+              "Sprint to the shuffle zone.",
+              "Shuffle sideways for 4 yards.",
+              "Transition back into a sprint.",
+              "Sequence: Sprint → Shuffle → Sprint."
+            ]
           },
           {
             "name": "Run Shuffle Shuffle Run",
-            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=360s"
+            "source": "https://www.youtube.com/watch?v=MCvNd4hBK4A&t=360s",
+            "details": [
+              "Setup: 3 cones (or 2 cones plus starting line).",
+              "First cone: 5 yards away.",
+              "Last cone: 4 yards beyond the first.",
+              "Sprint forward 5 yards.",
+              "Shuffle across, shuffle back, then sprint.",
+              "Sequence: Sprint → Shuffle → Shuffle → Sprint.",
+              "Repeat on both sides."
+            ]
           }
         ],
         "sources": [
